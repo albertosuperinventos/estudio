@@ -169,8 +169,9 @@ function pintar(){
   pintarNav();
   let html = "";
   if (vista === "inicio"){
-    const top = PRODUCTOS.filter(p => p.top || p.chollo), resto = PRODUCTOS.filter(p => !p.top && !p.chollo);
-    html = `<h2>🔥 Lo más vendido ahora</h2>` + grid(top)
+    const chollos = PRODUCTOS.filter(p => p.chollo), top = PRODUCTOS.filter(p => p.top && !p.chollo), resto = PRODUCTOS.filter(p => !p.top && !p.chollo);
+    html = (chollos.length ? `<h2>💸 Chollos de hoy</h2><p class="nota">Ofertas que duran poco: mira el precio en Amazon antes de que se acaben.</p>` + grid(chollos) : "")
+      + `<h2>🔥 Lo más vendido ahora</h2>` + grid(top)
       + (resto.length ? `<h2>Más ideas que se están vendiendo</h2>` + grid(resto) : "")
       + listasOficiales();
   } else if (vista === "guias"){
