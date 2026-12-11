@@ -46,6 +46,7 @@
   .buscador label{display:flex;align-items:center;padding-left:12px;color:var(--gris);font-size:20px}
   .buscador input{flex:1;border:0;background:transparent;font:inherit;color:var(--tinta);padding:12px 6px;min-width:0}
   .buscador input:focus{outline:none}
+  .buscador .boton{padding:10px 18px}
   .buscador:focus-within{outline:3px solid var(--oro)}
   .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
   .boton{display:inline-flex;align-items:center;gap:8px;background:var(--arandano);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
@@ -136,10 +137,11 @@
   <span class="cinta-v" aria-hidden="true"></span><span class="cinta-h" aria-hidden="true"></span>
   <div class="wrap">
     <h1>Lo que más se está regalando en España</h1>
-    <p>Los productos más vendidos de Amazon por categoría, actualizados cada hora. Elige una etiqueta y encuentra el regalo.</p>
-    <form class="buscador" onsubmit="return false" role="search">
-      <label for="buscar" aria-label="Buscar"><i data-lucide="search"></i></label>
-      <input id="buscar" type="search" placeholder="Busca un regalo: auriculares, freidora, Lego…">
+    <p>Los productos más vendidos de Amazon por categoría, actualizados cada hora. Elige una etiqueta o busca directamente en Amazon.</p>
+    <form class="buscador" id="formBuscar" role="search">
+      <label for="buscar" aria-label="Buscar en Amazon"><i data-lucide="search"></i></label>
+      <input id="buscar" type="search" placeholder="Busca en Amazon: auriculares, freidora, Lego…" enterkeyhint="search">
+      <button class="boton" type="submit">Buscar</button>
     </form>
     <div class="acciones">
       <button class="boton" id="irGuias"><i data-lucide="tag"></i>Ideas de regalo</button>
@@ -213,18 +215,13 @@ function pintarNav(){
     ...Object.entries(CATEGORIAS).map(([k,c]) => [k, c.svg, c.nombre])];
   $("#cats").innerHTML = items.map(([k,ic,t]) =>
     `<button data-v="${k}" class="${k===vista?"on":""}" ${k===vista?'aria-current="page"':""}>${ic?`<i data-lucide="${esc(ic)}"></i>`:""}${esc(t)}</button>`).join("");
-  $("#cats").querySelectorAll("button").forEach(b => b.onclick = () => { vista = b.dataset.v; $("#buscar").value = ""; pintar(); });
+  $("#cats").querySelectorAll("button").forEach(b => b.onclick = () => { vista = b.dataset.v; pintar(); });
 }
 
 function pintar(){
   pintarNav();
-  const q = $("#buscar").value.trim().toLowerCase();
   let html = "";
-  if (q){
-    const r = PRODUCTOS.filter(p => p.nombre.toLowerCase().includes(q));
-    html = `<h2>Resultados para «${esc(q)}»</h2>` + (r.length ? grid(r)
-      : `<p class="vacio">No lo tenemos en nuestra selección. <a href="https://www.amazon.es/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(TAG_AFILIADO)}" target="_blank" rel="nofollow sponsored noopener">Buscar «${esc(q)}» en Amazon</a></p>`);
-  } else if (vista === "inicio"){
+  if (vista === "inicio"){
     const top = PRODUCTOS.filter(p => p.top).slice(0,10), chollos = PRODUCTOS.filter(p => p.chollo);
     html = `<h2>Lo más vendido ahora mismo</h2>
       <p class="intro">Cada etiqueta abre la lista oficial de Amazon de esa categoría, que se actualiza cada hora.</p>` + etiquetas()
@@ -245,9 +242,14 @@ function pintar(){
   primeraVez = false;
   pintarIconos();
 }
-$("#buscar").addEventListener("input", pintar);
-$("#irGuias").onclick = () => { vista = "guias"; $("#buscar").value = ""; pintar(); $("#contenido").scrollIntoView(); };
-$("#irListas").onclick = () => { vista = "inicio"; $("#buscar").value = ""; pintar(); };
+$("#formBuscar").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("#buscar").value.trim();
+  if (!q){ $("#buscar").focus(); return; }
+  window.open(`https://www.amazon.es/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(TAG_AFILIADO)}`, "_blank", "noopener");
+});
+$("#irGuias").onclick = () => { vista = "guias"; pintar(); $("#contenido").scrollIntoView(); };
+$("#irListas").onclick = () => { vista = "inicio"; pintar(); };
 
 // ----- Generador (abrir con ?admin) -----
 if (new URLSearchParams(location.search).has("admin")){
