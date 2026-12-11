@@ -181,19 +181,22 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const enlaceLista = slug => `https://www.amazon.es/gp/bestsellers/${encodeURIComponent(slug)}?tag=${encodeURIComponent(TAG_AFILIADO)}`;
-const enlace = asin => `https://www.amazon.es/dp/${encodeURIComponent(asin)}?tag=${encodeURIComponent(TAG_AFILIADO)}`;
+const enlace = p => p.asin
+  ? `https://www.amazon.es/dp/${encodeURIComponent(p.asin)}?tag=${encodeURIComponent(TAG_AFILIADO)}`
+  : `https://www.amazon.es/s?k=${encodeURIComponent(p.busqueda || p.nombre)}&tag=${encodeURIComponent(TAG_AFILIADO)}`;
 const icono = c => c && c.svg ? `<i data-lucide="${esc(c.svg)}"></i>` : esc((c && c.icono) || "");
 const pintarIconos = () => window.lucide && lucide.createIcons();
 let vista = "inicio", primeraVez = true;
 
 function tarjeta(p, rank){
   const cat = CATEGORIAS[p.categoria];
-  const img = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy">` : icono(cat) || `<i data-lucide="gift"></i>`;
+  const img = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy">`
+    : p.svg ? `<i data-lucide="${esc(p.svg)}"></i>` : icono(cat) || `<i data-lucide="gift"></i>`;
   const precio = p.precio ? `<div class="precio">${esc(p.precio)}${p.precioAntes ? `<span class="antes">${esc(p.precioAntes)}</span>` : ""}</div>` : "";
   return `<div class="card">${rank ? `<span class="rank">#${rank}</span>` : ""}
     <div class="img">${img}</div>
     <div class="nombre">${esc(p.nombre)}</div>${precio}
-    <a class="boton" href="${enlace(p.asin)}" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon</a></div>`;
+    <a class="boton" href="${enlace(p)}" target="_blank" rel="nofollow sponsored noopener">Ver en Amazon</a></div>`;
 }
 const grid = (lista, ranking) => lista.length
   ? `<div class="grid">${lista.map((p,i) => tarjeta(p, ranking ? i+1 : 0)).join("")}</div>`
@@ -225,7 +228,7 @@ function pintar(){
     const top = PRODUCTOS.filter(p => p.top).slice(0,10), chollos = PRODUCTOS.filter(p => p.chollo);
     html = `<h2>Lo más vendido ahora mismo</h2>
       <p class="intro">Cada etiqueta abre la lista oficial de Amazon de esa categoría, que se actualiza cada hora.</p>` + etiquetas()
-      + (top.length ? `<h2>Nuestro top 10 de la semana</h2>` + grid(top, true) : "")
+      + (top.length ? `<h2>Nuestro top de la semana</h2>` + grid(top, true) : "")
       + (chollos.length ? `<h2>Chollos del día</h2>` + grid(chollos) : "");
   } else if (vista === "guias"){
     html = Object.entries(GUIAS).map(([id,g]) =>
