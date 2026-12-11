@@ -86,7 +86,7 @@
   <div class="wrap barra">
     <a class="logo" href="./">Top<span>Vendidos</span></a>
     <form class="buscador" id="formBuscar" role="search">
-      <input id="buscar" type="search" placeholder="Buscar en Amazon" aria-label="Buscar en Amazon" enterkeyhint="search">
+      <input id="buscar" type="search" placeholder="Busca o pega un enlace de Amazon" aria-label="Buscar en Amazon" enterkeyhint="search">
       <button type="submit" aria-label="Buscar"><i data-lucide="search"></i></button>
     </form>
   </div>
@@ -184,11 +184,23 @@ function pintar(){
   pintarIconos();
 }
 
+// Si pegan un enlace de Amazon: abre ese producto con nuestro ID; si no, busca el texto
+function destinoBusqueda(q){
+  const asin = q.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/|\/exec\/obidos\/asin\/)([A-Z0-9]{10})/i);
+  if (asin) return `https://www.amazon.es/dp/${asin[1].toUpperCase()}?tag=${tag()}`;
+  if (/^https?:\/\/(www\.)?(amzn\.(to|eu)|a\.co)\//i.test(q)){
+    const u = new URL(q); u.searchParams.set("tag", TAG_AFILIADO); return u.toString();
+  }
+  if (/^https?:\/\/(www\.)?amazon\.[a-z.]+\//i.test(q)){
+    const u = new URL(q); u.searchParams.set("tag", TAG_AFILIADO); return u.toString();
+  }
+  return `https://www.amazon.es/s?k=${encodeURIComponent(q)}&tag=${tag()}`;
+}
 $("#formBuscar").addEventListener("submit", e => {
   e.preventDefault();
   const q = $("#buscar").value.trim();
   if (!q){ $("#buscar").focus(); return; }
-  window.open(`https://www.amazon.es/s?k=${encodeURIComponent(q)}&tag=${tag()}`, "_blank", "noopener");
+  window.open(destinoBusqueda(q), "_blank", "noopener");
 });
 
 if (new URLSearchParams(location.search).has("admin")){
