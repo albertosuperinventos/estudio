@@ -42,7 +42,6 @@ const PRODUCTOS = [
   { busqueda: "Barbie Signature Leo Messi Kenbassador", nombre: "Barbie Signature Leo Messi Kenbassador (muñeco de colección)", categoria: "juguetes", svg: "star", precio: "79,18 €", precioAntes: "89,99 €", top: true, novedad: true, guia: "regalos" },
   { asin: "B0B81RBV96", nombre: "Trípode flexible para móvil y cámara Goocong", categoria: "tecnologia", svg: "camera", foto: "1644021006592-514aebcf9720", precio: "", top: true, guia: "regalos" },
   { busqueda: "Liar's UNO Mattel", nombre: "Juego de cartas Liar's UNO (Mattel)", categoria: "juguetes", svg: "spade", foto: "1592486270660-3fdcfd944c03", precio: "", guia: "regalos", top: true },
-  { busqueda: "peluche interactivo Grogu Star Wars", nombre: "Peluche interactivo Grogu (Star Wars)", categoria: "juguetes", svg: "heart", foto: "1479740030693-66ad10f3a7b0", precio: "", guia: "regalos", top: true },
   { busqueda: "LEGO Botanicals plantas bailarinas", nombre: "LEGO Botanicals Plantas Bailarinas", categoria: "juguetes", svg: "flower-2", foto: "1648978055911-02e80b001c19", precio: "", guia: "regalos", top: true },
   { busqueda: "Hot Wheels Lamborghini Miura set construcción", nombre: "Hot Wheels Lamborghini Miura para construir", categoria: "juguetes", svg: "car", foto: "1447931958677-954446df5f70", precio: "", guia: "regalos" },
   { busqueda: "Echo Pop última generación", nombre: "Echo Pop, altavoz inteligente con Alexa", categoria: "tecnologia", svg: "speaker", foto: "1544451094-024eba82aa30", precio: "", guia: "regalos", top: true },
