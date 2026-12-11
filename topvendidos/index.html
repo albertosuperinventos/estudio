@@ -75,7 +75,7 @@
   Los precios son orientativos y pueden cambiar; el precio válido es el que aparece en Amazon en el momento de la compra.
 </footer>
 
-<script src="productos.js"></script>
+<script>document.write('<script src="productos.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
