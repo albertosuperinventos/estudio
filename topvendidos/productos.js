@@ -33,11 +33,13 @@ const CATEGORIAS = {
 //   img       -> opcional, URL de imagen sacada de SiteStripe (barra de afiliados)
 //   top       -> true si aparece en "Top 10 de la semana"
 //   chollo    -> true si aparece en "Chollos del día"
+//   novedad   -> true para la etiqueta "Novedad" (sin foto sale una tarjeta de color)
 //   guia      -> opcional, id de guía (ver GUIAS)
 //
 // Ejemplo de línea (la genera el modo ?admin):
 //   { asin: "B0XXXXXXXX", nombre: "Freidora de aire 5 L", categoria: "cocina", precio: "", top: true },
 const PRODUCTOS = [
+  { busqueda: "Barbie Signature Leo Messi Kenbassador", nombre: "Barbie Signature Leo Messi Kenbassador (muñeco de colección)", categoria: "juguetes", svg: "star", precio: "79,18 €", precioAntes: "89,99 €", top: true, novedad: true, guia: "regalos" },
   { asin: "B0B81RBV96", nombre: "Trípode flexible para móvil y cámara Goocong", categoria: "tecnologia", svg: "camera", foto: "1644021006592-514aebcf9720", precio: "", top: true, guia: "regalos" },
   { busqueda: "Liar's UNO Mattel", nombre: "Juego de cartas Liar's UNO (Mattel)", categoria: "juguetes", svg: "spade", foto: "1592486270660-3fdcfd944c03", precio: "", guia: "regalos", top: true },
   { busqueda: "peluche interactivo Grogu Star Wars", nombre: "Peluche interactivo Grogu (Star Wars)", categoria: "juguetes", svg: "heart", foto: "1479740030693-66ad10f3a7b0", precio: "", guia: "regalos", top: true },
