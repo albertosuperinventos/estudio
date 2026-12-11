@@ -35,9 +35,11 @@ const CATEGORIAS = {
 // Ejemplo de línea (la genera el modo ?admin):
 //   { asin: "B0XXXXXXXX", nombre: "Freidora de aire 5 L", categoria: "cocina", precio: "", top: true },
 const PRODUCTOS = [
+  { asin: "B0B81RBV96", nombre: "Trípode flexible para móvil y cámara Goocong", categoria: "tecnologia", precio: "", top: true, guia: "regalos" },
 ];
 
 // ===== GUÍAS =====
 const GUIAS = {
+  regalos: { titulo: "Los regalos más vendidos", intro: "Lo que más se está regalando estos días en Amazon, elegido uno a uno." },
   navidad30: { titulo: "Regalos de Navidad por menos de 30 €", intro: "Ideas que siempre aciertan sin pasarte de presupuesto." }
 };
