@@ -29,6 +29,7 @@ const CATEGORIAS = {
 //                antiguos como actuales: indica la fecha o déjalo vacío.
 //   precioAntes -> opcional, para chollos
 //   svg       -> opcional, icono propio de lucide.dev/icons si no hay imagen
+//   foto      -> opcional, código de foto libre de Unsplash (images.unsplash.com/photo-XXXX); sale como "Imagen ilustrativa"
 //   img       -> opcional, URL de imagen sacada de SiteStripe (barra de afiliados)
 //   top       -> true si aparece en "Top 10 de la semana"
 //   chollo    -> true si aparece en "Chollos del día"
@@ -37,19 +38,19 @@ const CATEGORIAS = {
 // Ejemplo de línea (la genera el modo ?admin):
 //   { asin: "B0XXXXXXXX", nombre: "Freidora de aire 5 L", categoria: "cocina", precio: "", top: true },
 const PRODUCTOS = [
-  { asin: "B0B81RBV96", nombre: "Trípode flexible para móvil y cámara Goocong", categoria: "tecnologia", svg: "camera", precio: "", top: true, guia: "regalos" },
-  { busqueda: "Liar's UNO Mattel", nombre: "Juego de cartas Liar's UNO (Mattel)", categoria: "juguetes", svg: "spade", precio: "", guia: "regalos", top: true },
-  { busqueda: "peluche interactivo Grogu Star Wars", nombre: "Peluche interactivo Grogu (Star Wars)", categoria: "juguetes", svg: "heart", precio: "", guia: "regalos", top: true },
-  { busqueda: "LEGO Botanicals plantas bailarinas", nombre: "LEGO Botanicals Plantas Bailarinas", categoria: "juguetes", svg: "flower-2", precio: "", guia: "regalos", top: true },
-  { busqueda: "Hot Wheels Lamborghini Miura set construcción", nombre: "Hot Wheels Lamborghini Miura para construir", categoria: "juguetes", svg: "car", precio: "", guia: "regalos" },
-  { busqueda: "Echo Pop última generación", nombre: "Echo Pop, altavoz inteligente con Alexa", categoria: "tecnologia", svg: "speaker", precio: "", guia: "regalos", top: true },
-  { busqueda: "Amazon Fire TV Stick HD última generación", nombre: "Fire TV Stick HD", categoria: "tecnologia", svg: "tv", precio: "", guia: "regalos", top: true },
-  { busqueda: "Kindle 16GB última generación", nombre: "Kindle 16 GB (última generación)", categoria: "libros", svg: "book-open", precio: "", guia: "regalos", top: true },
-  { busqueda: "JBL GO 5", nombre: "Altavoz JBL GO 5", categoria: "tecnologia", svg: "speaker", precio: "", guia: "regalos", top: true },
-  { busqueda: "Soundcore Q20i", nombre: "Auriculares Soundcore Q20i", categoria: "tecnologia", svg: "headphones", precio: "", guia: "regalos" },
-  { busqueda: "Philips OneBlade 360", nombre: "Philips OneBlade 360", categoria: "belleza", svg: "scissors", precio: "", guia: "regalos" },
-  { busqueda: "Xiaomi Redmi Watch 5 Active", nombre: "Xiaomi Redmi Watch 5 Active", categoria: "tecnologia", svg: "watch", precio: "", guia: "regalos" },
-  { busqueda: "Garmin Forerunner 165", nombre: "Garmin Forerunner 165", categoria: "deporte", svg: "watch", precio: "", guia: "regalos" },
+  { asin: "B0B81RBV96", nombre: "Trípode flexible para móvil y cámara Goocong", categoria: "tecnologia", svg: "camera", foto: "1644021006592-514aebcf9720", precio: "", top: true, guia: "regalos" },
+  { busqueda: "Liar's UNO Mattel", nombre: "Juego de cartas Liar's UNO (Mattel)", categoria: "juguetes", svg: "spade", foto: "1592486270660-3fdcfd944c03", precio: "", guia: "regalos", top: true },
+  { busqueda: "peluche interactivo Grogu Star Wars", nombre: "Peluche interactivo Grogu (Star Wars)", categoria: "juguetes", svg: "heart", foto: "1479740030693-66ad10f3a7b0", precio: "", guia: "regalos", top: true },
+  { busqueda: "LEGO Botanicals plantas bailarinas", nombre: "LEGO Botanicals Plantas Bailarinas", categoria: "juguetes", svg: "flower-2", foto: "1648978055911-02e80b001c19", precio: "", guia: "regalos", top: true },
+  { busqueda: "Hot Wheels Lamborghini Miura set construcción", nombre: "Hot Wheels Lamborghini Miura para construir", categoria: "juguetes", svg: "car", foto: "1447931958677-954446df5f70", precio: "", guia: "regalos" },
+  { busqueda: "Echo Pop última generación", nombre: "Echo Pop, altavoz inteligente con Alexa", categoria: "tecnologia", svg: "speaker", foto: "1544451094-024eba82aa30", precio: "", guia: "regalos", top: true },
+  { busqueda: "Amazon Fire TV Stick HD última generación", nombre: "Fire TV Stick HD", categoria: "tecnologia", svg: "tv", foto: "1593784991188-c899ca07263b", precio: "", guia: "regalos", top: true },
+  { busqueda: "Kindle 16GB última generación", nombre: "Kindle 16 GB (última generación)", categoria: "libros", svg: "book-open", foto: "1455541504462-57ebb2a9cec1", precio: "", guia: "regalos", top: true },
+  { busqueda: "JBL GO 5", nombre: "Altavoz JBL GO 5", categoria: "tecnologia", svg: "speaker", foto: "1732229033839-c76b4071c449", precio: "", guia: "regalos", top: true },
+  { busqueda: "Soundcore Q20i", nombre: "Auriculares Soundcore Q20i", categoria: "tecnologia", svg: "headphones", foto: "1505740420928-5e560c06d30e", precio: "", guia: "regalos" },
+  { busqueda: "Philips OneBlade 360", nombre: "Philips OneBlade 360", categoria: "belleza", svg: "scissors", foto: "1508380702597-707c1b00695c", precio: "", guia: "regalos" },
+  { busqueda: "Xiaomi Redmi Watch 5 Active", nombre: "Xiaomi Redmi Watch 5 Active", categoria: "tecnologia", svg: "watch", foto: "1777496410128-926b2d0083f9", precio: "", guia: "regalos" },
+  { busqueda: "Garmin Forerunner 165", nombre: "Garmin Forerunner 165", categoria: "deporte", svg: "watch", foto: "1659366100463-9e29a63adcc2", precio: "", guia: "regalos" },
 ];
 
 // ===== GUÍAS =====

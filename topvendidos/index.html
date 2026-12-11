@@ -87,9 +87,10 @@
   /* Productos */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
   .card{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative}
-  .rank{position:absolute;top:12px;left:12px;background:var(--arandano);color:#fff;font-weight:700;border-radius:8px;padding:2px 9px;font-size:14px}
-  .img{height:160px;display:flex;align-items:center;justify-content:center;font-size:54px;color:var(--pino-2);background:#F0F4F1;border-radius:10px}
-  .img img{max-height:150px;max-width:100%;object-fit:contain}
+  .rank{position:absolute;top:12px;left:12px;z-index:1;background:var(--arandano);color:#fff;font-weight:700;border-radius:8px;padding:2px 9px;font-size:14px}
+  .img{position:relative;height:170px;display:flex;align-items:center;justify-content:center;font-size:54px;color:var(--pino-2);background:#F0F4F1;border-radius:10px;overflow:hidden}
+  .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .img .ilus{position:absolute;right:8px;bottom:8px;background:rgba(22,35,29,.72);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}
   .nombre{font-weight:500;line-height:1.35}
   .precio{font-weight:700;font-size:20px}.antes{color:var(--gris);text-decoration:line-through;font-weight:400;font-size:15px;margin-left:6px}
   .card .boton{margin-top:auto;justify-content:center}
@@ -192,8 +193,10 @@ let vista = "inicio", primeraVez = true;
 
 function tarjeta(p, rank){
   const cat = CATEGORIAS[p.categoria];
-  const img = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy">`
-    : p.svg ? `<i data-lucide="${esc(p.svg)}"></i>` : icono(cat) || `<i data-lucide="gift"></i>`;
+  const ic = p.svg ? `<i data-lucide="${esc(p.svg)}"></i>` : icono(cat) || `<i data-lucide="gift"></i>`;
+  const img = p.img ? `${ic}<img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.remove()">`
+    : p.foto ? `${ic}<img src="https://images.unsplash.com/photo-${encodeURIComponent(p.foto)}?auto=format&fit=crop&w=600&h=450&q=70" alt="" loading="lazy" onerror="this.parentNode.querySelector('.ilus')?.remove();this.remove()"><span class="ilus">Imagen ilustrativa</span>`
+    : ic;
   const precio = p.precio ? `<div class="precio">${esc(p.precio)}${p.precioAntes ? `<span class="antes">${esc(p.precioAntes)}</span>` : ""}</div>` : "";
   return `<div class="card">${rank ? `<span class="rank">#${rank}</span>` : ""}
     <div class="img">${img}</div>
