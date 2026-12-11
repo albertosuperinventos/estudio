@@ -1,6 +1,6 @@
 // ===== CONFIGURACIÓN =====
 // Pon aquí tu ID de afiliado de Amazon (termina en -21)
-const TAG_AFILIADO = "TU-TAG-21";
+const TAG_AFILIADO = "bertonitop-21";
 
 // Categorías de la web (id: nombre visible + icono)
 const CATEGORIAS = {
