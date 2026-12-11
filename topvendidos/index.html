@@ -27,6 +27,12 @@
   .precio{font-weight:800;font-size:18px}.antes{color:var(--muted);text-decoration:line-through;font-weight:400;font-size:14px;margin-left:6px}
   .btn{margin-top:auto;display:block;text-align:center;background:var(--acc);color:#111;text-decoration:none;font-weight:700;padding:10px;border-radius:8px}
   .btn:hover{filter:brightness(.95)}
+  .listas{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+  .lista{background:linear-gradient(135deg,#232f3e,#37475a);color:#fff;text-decoration:none;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:110px}
+  .lista:hover{filter:brightness(1.12)}
+  .lista .ic{font-size:30px}.lista b{font-size:15px}.lista small{color:var(--acc);font-weight:700;margin-top:auto}
+  .banner{display:block;background:#232f3e;color:#fff;text-decoration:none;border-radius:12px;padding:14px 16px;margin:8px 0 4px;font-weight:600}
+  .banner span{color:var(--acc)}
   .guia{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
   .vacio{color:var(--muted)}
   footer{margin-top:40px;padding:24px 16px;font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
@@ -73,6 +79,7 @@
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enlaceLista = slug => `https://www.amazon.es/gp/bestsellers/${encodeURIComponent(slug)}?tag=${encodeURIComponent(TAG_AFILIADO)}`;
 const enlace = asin => `https://www.amazon.es/dp/${encodeURIComponent(asin)}?tag=${encodeURIComponent(TAG_AFILIADO)}`;
 let vista = "inicio";
 
@@ -102,15 +109,24 @@ function pintar(){
   if (q){
     html = `<h2>Resultados para "${esc(q)}"</h2>` + grid(PRODUCTOS.filter(p => p.nombre.toLowerCase().includes(q)));
   } else if (vista === "inicio"){
-    html = `<h2>🏆 Top 10 de la semana</h2>` + grid(PRODUCTOS.filter(p => p.top).slice(0,10), true)
-         + `<h2>🔥 Chollos del día</h2>` + grid(PRODUCTOS.filter(p => p.chollo));
+    const top = PRODUCTOS.filter(p => p.top).slice(0,10), chollos = PRODUCTOS.filter(p => p.chollo);
+    html = `<h2>🔥 Lo más vendido ahora mismo en Amazon</h2>
+      <p class="vacio" style="margin-top:-4px">Listas oficiales de Amazon, actualizadas cada hora.</p>
+      <div class="listas">${Object.values(CATEGORIAS).filter(c => c.amazon).map(c =>
+        `<a class="lista" href="${enlaceLista(c.amazon)}" target="_blank" rel="nofollow sponsored noopener">
+          <span class="ic">${c.icono}</span><b>${esc(c.nombre)}</b><small>Ver top 100 →</small></a>`).join("")}</div>`
+      + (top.length ? `<h2>🏆 Nuestro Top 10 de la semana</h2>` + grid(top, true) : "")
+      + (chollos.length ? `<h2>💸 Chollos del día</h2>` + grid(chollos) : "");
   } else if (vista === "guias"){
     html = Object.entries(GUIAS).map(([id,g]) =>
       `<h2>${esc(g.titulo)}</h2><div class="guia">${esc(g.intro)}</div>` + grid(PRODUCTOS.filter(p => p.guia === id))).join("")
       || `<p class="vacio">Sin guías todavía.</p>`;
   } else {
     const c = CATEGORIAS[vista];
-    html = `<h2>${c.icono} Más vendidos en ${esc(c.nombre)}</h2>` + grid(PRODUCTOS.filter(p => p.categoria === vista), true);
+    const prods = PRODUCTOS.filter(p => p.categoria === vista);
+    html = `<h2>${c.icono} Más vendidos en ${esc(c.nombre)}</h2>`
+      + (c.amazon ? `<a class="banner" href="${enlaceLista(c.amazon)}" target="_blank" rel="nofollow sponsored noopener">🔥 Ver el top 100 de ${esc(c.nombre)} en Amazon, actualizado cada hora <span>→</span></a>` : "")
+      + (prods.length ? `<h2>Nuestra selección</h2>` + grid(prods, true) : "");
   }
   $("#contenido").innerHTML = html;
 }

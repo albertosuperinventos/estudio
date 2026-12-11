@@ -2,14 +2,19 @@
 // Pon aquí tu ID de afiliado de Amazon (termina en -21)
 const TAG_AFILIADO = "bertonitop-21";
 
-// Categorías de la web (id: nombre visible + icono)
+// Categorías de la web (id: nombre visible + icono + lista oficial de Amazon)
+// "amazon" es el final de la dirección amazon.es/gp/bestsellers/XXXX
 const CATEGORIAS = {
-  tecnologia: { nombre: "Tecnología", icono: "💻" },
-  hogar:      { nombre: "Hogar",      icono: "🏠" },
-  cocina:     { nombre: "Cocina",     icono: "🍳" },
-  deporte:    { nombre: "Deporte",    icono: "⚽" },
-  juguetes:   { nombre: "Juguetes",   icono: "🧸" },
-  belleza:    { nombre: "Belleza",    icono: "💄" }
+  tecnologia:  { nombre: "Electrónica", icono: "💻", amazon: "electronics" },
+  informatica: { nombre: "Informática", icono: "🖥️", amazon: "computers" },
+  cocina:      { nombre: "Hogar y cocina", icono: "🍳", amazon: "kitchen" },
+  juguetes:    { nombre: "Juguetes",    icono: "🧸", amazon: "toys" },
+  videojuegos: { nombre: "Videojuegos", icono: "🎮", amazon: "videogames" },
+  deporte:     { nombre: "Deporte",     icono: "⚽", amazon: "sports" },
+  belleza:     { nombre: "Belleza",     icono: "💄", amazon: "beauty" },
+  moda:        { nombre: "Moda",        icono: "👕", amazon: "fashion" },
+  libros:      { nombre: "Libros",      icono: "📚", amazon: "books" },
+  bricolaje:   { nombre: "Bricolaje",   icono: "🔧", amazon: "diy" }
 };
 
 // ===== PRODUCTOS =====
@@ -26,12 +31,9 @@ const CATEGORIAS = {
 //   chollo    -> true si aparece en "Chollos del día"
 //   guia      -> opcional, id de guía (ver GUIAS)
 //
-// Los siguientes son EJEMPLOS: sustitúyelos por productos reales.
+// Ejemplo de línea (la genera el modo ?admin):
+//   { asin: "B0XXXXXXXX", nombre: "Freidora de aire 5 L", categoria: "cocina", precio: "", top: true },
 const PRODUCTOS = [
-  { asin: "B000000001", nombre: "EJEMPLO · Auriculares inalámbricos", categoria: "tecnologia", precio: "", top: true },
-  { asin: "B000000002", nombre: "EJEMPLO · Freidora de aire 5 L", categoria: "cocina", precio: "", top: true, guia: "navidad30" },
-  { asin: "B000000003", nombre: "EJEMPLO · Balón de voleibol", categoria: "deporte", precio: "", chollo: true },
-  { asin: "B000000004", nombre: "EJEMPLO · Juego de mesa familiar", categoria: "juguetes", precio: "", guia: "navidad30" }
 ];
 
 // ===== GUÍAS =====
