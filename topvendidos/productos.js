@@ -3,18 +3,19 @@
 const TAG_AFILIADO = "bertonitop-21";
 
 // Categorías de la web (id: nombre visible + icono + lista oficial de Amazon)
+// "svg" es el nombre del icono en lucide.dev/icons
 // "amazon" es el final de la dirección amazon.es/gp/bestsellers/XXXX
 const CATEGORIAS = {
-  tecnologia:  { nombre: "Electrónica", icono: "💻", amazon: "electronics" },
-  informatica: { nombre: "Informática", icono: "🖥️", amazon: "computers" },
-  cocina:      { nombre: "Hogar y cocina", icono: "🍳", amazon: "kitchen" },
-  juguetes:    { nombre: "Juguetes",    icono: "🧸", amazon: "toys" },
-  videojuegos: { nombre: "Videojuegos", icono: "🎮", amazon: "videogames" },
-  deporte:     { nombre: "Deporte",     icono: "⚽", amazon: "sports" },
-  belleza:     { nombre: "Belleza",     icono: "💄", amazon: "beauty" },
-  moda:        { nombre: "Moda",        icono: "👕", amazon: "fashion" },
-  libros:      { nombre: "Libros",      icono: "📚", amazon: "books" },
-  bricolaje:   { nombre: "Bricolaje",   icono: "🔧", amazon: "diy" }
+  tecnologia:  { nombre: "Electrónica", icono: "💻", amazon: "electronics", svg: "smartphone" },
+  informatica: { nombre: "Informática", icono: "🖥️", amazon: "computers", svg: "laptop" },
+  cocina:      { nombre: "Hogar y cocina", icono: "🍳", amazon: "kitchen", svg: "cooking-pot" },
+  juguetes:    { nombre: "Juguetes",    icono: "🧸", amazon: "toys", svg: "toy-brick" },
+  videojuegos: { nombre: "Videojuegos", icono: "🎮", amazon: "videogames", svg: "gamepad-2" },
+  deporte:     { nombre: "Deporte",     icono: "⚽", amazon: "sports", svg: "dumbbell" },
+  belleza:     { nombre: "Belleza",     icono: "💄", amazon: "beauty", svg: "sparkles" },
+  moda:        { nombre: "Moda",        icono: "👕", amazon: "fashion", svg: "shirt" },
+  libros:      { nombre: "Libros",      icono: "📚", amazon: "books", svg: "book-open" },
+  bricolaje:   { nombre: "Bricolaje",   icono: "🔧", amazon: "diy", svg: "hammer" }
 };
 
 // ===== PRODUCTOS =====
