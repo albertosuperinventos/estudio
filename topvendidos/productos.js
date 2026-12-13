@@ -46,7 +46,7 @@ const PRODUCTOS = [
   { asin: "B0G4M3QCJD", nombre: "Altavoz karaoke con 2 micrófonos inalámbricos", categoria: "tecnologia", svg: "mic-vocal", precio: "", top: true, guia: "regalos" },
   { asin: "B09FSG3PQS", nombre: "Guirnalda de luces LED 5 m", categoria: "cocina", svg: "lightbulb", precio: "", top: true, guia: "regalos" },
   { asin: "B07Z5LKT1Q", nombre: "Smartbox Caja Regalo Sensaciones de Bienestar", categoria: "belleza", svg: "gift", precio: "", top: true, guia: "regalos" },
-  { asin: "195734511X", nombre: "Elf on the Shelf Frost Pips", categoria: "juguetes", svg: "sparkles", precio: "", top: true, guia: "regalos" },
+  { asin: "B01N074ELB", nombre: "Elf on the Shelf (elfo de Navidad)", categoria: "juguetes", svg: "sparkles", precio: "", top: true, guia: "regalos" },
   { busqueda: "Barbie Signature Leo Messi Kenbassador", nombre: "Barbie Signature Leo Messi Kenbassador (muñeco de colección)", categoria: "juguetes", svg: "star", precio: "79,18 €", precioAntes: "89,99 €", top: true, novedad: true, guia: "regalos" },
   { asin: "B0B81RBV96", nombre: "Trípode flexible para móvil y cámara Goocong", categoria: "tecnologia", svg: "camera", foto: "1644021006592-514aebcf9720", precio: "", top: true, guia: "regalos" },
   { busqueda: "Liar's UNO Mattel", nombre: "Juego de cartas Liar's UNO (Mattel)", categoria: "juguetes", svg: "spade", foto: "1592486270660-3fdcfd944c03", precio: "", guia: "regalos", top: true },
