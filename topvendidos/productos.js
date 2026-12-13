@@ -39,6 +39,7 @@ const CATEGORIAS = {
 // Ejemplo de línea (la genera el modo ?admin):
 //   { asin: "B0XXXXXXXX", nombre: "Freidora de aire 5 L", categoria: "cocina", precio: "", top: true },
 const PRODUCTOS = [
+  { asin: "B0FGDJCKXS", nombre: "Murdoku: 80 acertijos de lógica y asesinatos", categoria: "libros", svg: "puzzle", precio: "", top: true, guia: "regalos" },
   { busqueda: "Barbie Signature Leo Messi Kenbassador", nombre: "Barbie Signature Leo Messi Kenbassador (muñeco de colección)", categoria: "juguetes", svg: "star", precio: "79,18 €", precioAntes: "89,99 €", top: true, novedad: true, guia: "regalos" },
   { asin: "B0B81RBV96", nombre: "Trípode flexible para móvil y cámara Goocong", categoria: "tecnologia", svg: "camera", foto: "1644021006592-514aebcf9720", precio: "", top: true, guia: "regalos" },
   { busqueda: "Liar's UNO Mattel", nombre: "Juego de cartas Liar's UNO (Mattel)", categoria: "juguetes", svg: "spade", foto: "1592486270660-3fdcfd944c03", precio: "", guia: "regalos", top: true },
