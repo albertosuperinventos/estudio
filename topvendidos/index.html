@@ -196,6 +196,8 @@ function destinoBusqueda(q){
   const asin = q.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/|\/exec\/obidos\/asin\/)([A-Z0-9]{10})/i);
   if (asin) return `https://www.amazon.es/dp/${asin[1].toUpperCase()}?tag=${tag()}`;
   if (/^https?:\/\/(www\.)?(amzn\.(to|eu)|a\.co)\//i.test(q)){
+    // Enlace corto de la app: en Cloudflare lo resuelve /ir y abre la ficha con nuestro ID
+    if (!location.hostname.endsWith("github.io")) return `/ir?u=${encodeURIComponent(q)}`;
     const u = new URL(q); u.searchParams.set("tag", TAG_AFILIADO); return u.toString();
   }
   if (/^https?:\/\/(www\.)?amazon\.[a-z.]+\//i.test(q)){
