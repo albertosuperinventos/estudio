@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lo+vendidos · Lo más vendido en Amazon</title>
+<title>Lo+vendido · Lo más vendido en Amazon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 62'%3E%3Cpath d='M8 0H54a8 8 0 0 1 8 8V54a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z' fill='%23FF9900'/%3E%3Ccircle cx='14' cy='14' r='5' fill='%23232F3E'/%3E%3Crect x='26' y='17' width='10' height='34' rx='3' fill='%23232F3E'/%3E%3Crect x='14' y='29' width='34' height='10' rx='3' fill='%23232F3E'/%3E%3C/svg%3E">
 <meta name="description" content="Los productos más vendidos de Amazon España, ideas de regalo y chollos, actualizados cada día.">
 <meta name="theme-color" content="#232F3E">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -19,7 +20,8 @@
   header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
   .barra{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
   .logo{font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap;letter-spacing:-.3px}
-  .logo span{color:var(--naranja)}
+  .logo{display:inline-flex;align-items:center;gap:5px;font-weight:900}
+  .logo .tagplus{width:27px;height:27px;transform:rotate(-12deg);flex-shrink:0}
   .buscador{flex:1;display:flex;max-width:720px;border-radius:8px;overflow:hidden;background:#fff}
   .buscador:focus-within{outline:3px solid var(--naranja)}
   .buscador input{flex:1;min-width:0;border:0;padding:10px 12px;font:inherit;color:var(--tinta)}
@@ -87,7 +89,7 @@
 <body>
 <header>
   <div class="wrap barra">
-    <a class="logo" href="./" aria-label="Lo más vendidos">Lo<span>+</span>vendidos</a>
+    <a class="logo" href="./" aria-label="Lo más vendido">Lo<svg class="tagplus" viewBox="0 0 62 62" aria-hidden="true"><path d="M8 0H54a8 8 0 0 1 8 8V54a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#FF9900"/><circle cx="14" cy="14" r="5" fill="#232F3E"/><rect x="26" y="17" width="10" height="34" rx="3" fill="#232F3E"/><rect x="14" y="29" width="34" height="10" rx="3" fill="#232F3E"/></svg>vendido</a>
     <form class="buscador" id="formBuscar" role="search">
       <input id="buscar" type="search" placeholder="Busca o pega un enlace de Amazon" aria-label="Buscar en Amazon" enterkeyhint="search">
       <button type="submit" aria-label="Buscar"><i data-lucide="search"></i></button>
