@@ -40,6 +40,13 @@ const CATEGORIAS = {
 //   { asin: "B0XXXXXXXX", nombre: "Freidora de aire 5 L", categoria: "cocina", precio: "", top: true },
 const PRODUCTOS = [
   { asin: "B0FGDJCKXS", nombre: "Murdoku: 80 acertijos de lógica y asesinatos", categoria: "libros", svg: "puzzle", precio: "", top: true, guia: "regalos" },
+  { asin: "8491296026", nombre: "Espinas en el aire (Javier Castillo)", categoria: "libros", svg: "book-open", precio: "", top: true, guia: "regalos" },
+  { asin: "B0HL7V4CXD", nombre: "Calentador de manos recargable YOOKESEN", categoria: "deporte", svg: "flame", precio: "", top: true, guia: "regalos" },
+  { asin: "B0DDLCLFFX", nombre: "Micrófono inalámbrico DJI Mic Mini para móvil", categoria: "tecnologia", svg: "mic", precio: "", top: true, guia: "regalos" },
+  { asin: "B0G4M3QCJD", nombre: "Altavoz karaoke con 2 micrófonos inalámbricos", categoria: "tecnologia", svg: "mic-vocal", precio: "", top: true, guia: "regalos" },
+  { asin: "B09FSG3PQS", nombre: "Guirnalda de luces LED 5 m", categoria: "cocina", svg: "lightbulb", precio: "", top: true, guia: "regalos" },
+  { asin: "B07Z5LKT1Q", nombre: "Smartbox Caja Regalo Sensaciones de Bienestar", categoria: "belleza", svg: "gift", precio: "", top: true, guia: "regalos" },
+  { asin: "195734511X", nombre: "Elf on the Shelf Frost Pips", categoria: "juguetes", svg: "sparkles", precio: "", top: true, guia: "regalos" },
   { busqueda: "Barbie Signature Leo Messi Kenbassador", nombre: "Barbie Signature Leo Messi Kenbassador (muñeco de colección)", categoria: "juguetes", svg: "star", precio: "79,18 €", precioAntes: "89,99 €", top: true, novedad: true, guia: "regalos" },
   { asin: "B0B81RBV96", nombre: "Trípode flexible para móvil y cámara Goocong", categoria: "tecnologia", svg: "camera", foto: "1644021006592-514aebcf9720", precio: "", top: true, guia: "regalos" },
   { busqueda: "Liar's UNO Mattel", nombre: "Juego de cartas Liar's UNO (Mattel)", categoria: "juguetes", svg: "spade", foto: "1592486270660-3fdcfd944c03", precio: "", guia: "regalos", top: true },
