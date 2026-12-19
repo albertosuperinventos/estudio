@@ -39,7 +39,8 @@ const CATEGORIAS = {
 // Ejemplo de línea (la genera el modo ?admin):
 //   { asin: "B0XXXXXXXX", nombre: "Freidora de aire 5 L", categoria: "cocina", precio: "", top: true },
 const PRODUCTOS = [
-  {"asin": "B0CJJ712ZX", "nombre": "Iván Linares, experto en tecnología: “De nada sirve pagar fibra de alta velocidad si en el", "categoria": "cocina", "precio": "", "chollo": true, "fecha_chollo": "2026-12-16"},
+  {"asin": "B0CJJ712ZX", "nombre": "TP-Link Deco BE65 WiFi 7 Mesh (BE9300, tribanda)", "categoria": "informatica", "precio": "", "chollo": true, "fecha_chollo": "2026-12-16"},
+  { asin: "8408296965", nombre: "El plan maestro (Javier Sierra)", categoria: "libros", svg: "book-open", img: "img/el-plan-maestro.jpg", precio: "", top: true, guia: "regalos" },
   { asin: "B0FGDJCKXS", nombre: "Murdoku: 80 acertijos de lógica y asesinatos", categoria: "libros", svg: "puzzle", precio: "", top: true, guia: "regalos" },
   { asin: "8491296026", nombre: "Espinas en el aire (Javier Castillo)", categoria: "libros", svg: "book-open", precio: "", top: true, guia: "regalos" },
   { asin: "B0HL7V4CXD", nombre: "Calentador de manos recargable YOOKESEN", categoria: "deporte", svg: "flame", precio: "", top: true, guia: "regalos" },
